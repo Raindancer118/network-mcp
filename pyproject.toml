@@ -1,0 +1,29 @@
+[project]
+name = "network-mcp"
+version = "0.1.0"
+description = "Standalone, token-efficient MCP server for Linux network diagnostics (NetworkManager, ip, ss, mtr, firewall, discovery)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "psutil>=5.9",
+    "dnspython>=2.6",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+network-mcp = "netmcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/netmcp"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
